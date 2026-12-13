@@ -1,0 +1,29 @@
+name: "IaC Security Scan - Checkov"
+
+on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - 'infra/**'
+  pull_request:
+    branches: [ "main" ]
+    paths:
+      - 'infra/**'
+
+jobs:
+  checkov-scan:
+    name: Checkov (Bicep)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Checkov
+        id: checkov
+        uses: bridgecrewio/checkov-action@v12
+        with:
+          directory: infra
+          framework: bicep
+          output_format: cli
+          quiet: false
+          soft_fail: true
