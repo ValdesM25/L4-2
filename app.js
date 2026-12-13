@@ -8,7 +8,8 @@
 const DB_PASSWORD = "SuperSecreta123!";
 
 function connectToDatabase() {
-  console.log(`Conectando a la base de datos con password: ${DB_PASSWORD}`);
+  // Fix: ya no se loguea la contraseña en texto plano (hallazgo de CodeQL).
+  console.log("Conectando a la base de datos...");
 }
 
 // --- Fallo 2: inyección de código vía eval() ---
