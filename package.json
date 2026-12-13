@@ -1,0 +1,12 @@
+{
+  "name": "l4-2-devsecops-demo",
+  "version": "1.0.0",
+  "description": "Demo app for L4.2 - Arquitectura de DevOps Segura",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "lodash": "4.17.15"
+  }
+}
